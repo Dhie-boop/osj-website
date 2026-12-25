@@ -1,0 +1,251 @@
+@import '@fontsource/sansation/300.css';
+@import '@fontsource/sansation/300-italic.css';
+@import '@fontsource/sansation/400.css';
+@import '@fontsource/sansation/400-italic.css';
+@import '@fontsource/sansation/700.css';
+@import '@fontsource/sansation/700-italic.css';
+@import 'tailwindcss';
+
+/* `dark:` utilities follow the data-theme attribute set by src/lib/theme.js. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Design tokens.
+ * The four brand colours come from the approved palette. The extra steps are
+ * tints and shades of those same colours, needed for hover states and for
+ * text contrast. They do not add new hues.
+ */
+@theme {
+  /*
+   * Sansation ships in three weights, each with an italic:
+   *   300 lead paragraphs (italic: quotes)
+   *   400 body text and navigation (italic: tagline)
+   *   700 headings, buttons and labels (italic: hero emphasis)
+   * font-medium resolves to 400; font-semibold and font-extrabold to 700.
+   * The monospace stack is only for code, commands and terminal output.
+   */
+  --font-sans: 'Sansation', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --color-navy: #1f2e4a;
+  --color-navy-700: #2b3d5f;
+  --color-navy-900: #162137;
+  --color-navy-100: #e3e8f0;
+  --color-navy-300: #a9b8d0;
+
+  --color-charcoal: #343a40;
+  --color-charcoal-800: #2a2f34;
+  --color-charcoal-900: #212529;
+
+  --color-grey: #ced4da;
+  --color-grey-100: #e9ecef;
+  --color-grey-500: #8d969e;
+
+  --color-offwhite: #f8f9fa;
+  --color-muted: #555c63;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(31 46 74 / 0.04), 0 8px 24px -12px rgb(31 46 74 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(31 46 74 / 0.06), 0 16px 32px -16px rgb(31 46 74 / 0.22);
+}
+
+/*
+ * Theme-aware colours.
+ * These override what a colour name means for one kind of utility, so
+ * `text-navy` turns light in dark mode while `bg-navy` stays a navy fill.
+ * `inline` matters: it lets .surface-dark reset the variables for its subtree.
+ */
+@theme inline {
+  --text-color-navy: var(--ink);
+  --text-color-charcoal: var(--ink-body);
+  --text-color-muted: var(--ink-muted);
+  --text-color-danger: var(--danger);
+  --text-color-danger-strong: var(--danger-strong);
+
+  --background-color-offwhite: var(--page);
+  --background-color-white: var(--surface);
+  --background-color-footer: var(--footer);
+  --background-color-grey: var(--line);
+  --background-color-grey-100: var(--line-soft);
+  --background-color-navy: var(--fill);
+  --background-color-navy-700: var(--fill-hover);
+  --background-color-navy-100: var(--tint);
+  --background-color-charcoal: var(--panel);
+  --background-color-charcoal-800: var(--panel-800);
+  --background-color-charcoal-900: var(--panel-900);
+  --background-color-danger: var(--danger);
+  --background-color-danger-soft: var(--danger-soft);
+
+  --border-color-grey: var(--line);
+  --border-color-grey-100: var(--line-soft);
+  --border-color-navy: var(--line-strong);
+  --border-color-charcoal-900: var(--panel-border);
+  --border-color-danger: var(--danger);
+
+  --text-decoration-color-grey: var(--line);
+  --text-decoration-color-navy: var(--ink);
+}
+
+@layer base {
+  /* Light values. Surfaces that are dark in both themes always use these. */
+  :root,
+  .surface-dark {
+    --ink: #1f2e4a;
+    --ink-body: #343a40;
+    --ink-muted: #555c63;
+    --page: #f8f9fa;
+    --surface: #fff;
+    --footer: #e9ecef;
+    --line: #ced4da;
+    --line-soft: #e9ecef;
+    --line-strong: #1f2e4a;
+    --fill: #1f2e4a;
+    --fill-hover: #2b3d5f;
+    --tint: #e3e8f0;
+    --danger: #9b2c2c;
+    --danger-strong: #7a2335;
+    --danger-soft: #f4e4e7;
+  }
+
+  :root {
+    color-scheme: light;
+    --panel: #343a40;
+    --panel-800: #2a2f34;
+    --panel-900: #212529;
+    --panel-border: #212529;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #e3e8f0;
+    --ink-body: #ced4da;
+    --ink-muted: #a3adb8;
+    --page: #0f141c;
+    --surface: #161d28;
+    --footer: #0a0e14;
+    --line: #334052;
+    --line-soft: #232c3a;
+    --line-strong: #5674ad;
+    --fill: #3d5a91;
+    --fill-hover: #4a69a5;
+    --tint: #25344f;
+    --danger: #f0a3a3;
+    --danger-strong: #f3b9c1;
+    --danger-soft: #3d2229;
+    --panel: #1c232e;
+    --panel-800: #171d27;
+    --panel-900: #11161e;
+    --panel-border: #334052;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-offwhite font-sans text-charcoal antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy;
+    text-wrap: balance;
+  }
+
+  /* One visible focus style everywhere. Dark surfaces override the colour. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .surface-dark :focus-visible {
+    outline-color: var(--color-offwhite);
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-offwhite);
+  }
+
+  /* Anchored sections must not hide beneath the sticky header. */
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.18em] text-navy uppercase;
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-grey bg-white shadow-[var(--shadow-card)];
+  }
+
+  .card-interactive {
+    @apply transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-[var(--shadow-lift)];
+  }
+
+  .link-underline {
+    @apply underline decoration-grey decoration-2 underline-offset-4 transition-colors hover:decoration-navy;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-grey bg-white px-4 py-3 text-base text-charcoal transition-colors placeholder:text-grey-500 hover:border-grey-500 focus-visible:border-navy;
+  }
+
+  .form-input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+}
+
+/* Scroll reveal. Content stays visible when JS or IntersectionObserver is unavailable. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+/* Terminal caret */
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
