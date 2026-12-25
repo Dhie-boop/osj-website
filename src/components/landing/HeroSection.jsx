@@ -18,7 +18,7 @@ export default function HeroSection() {
             className="text-[2.6rem] leading-[1.02] font-bold tracking-[-0.025em] sm:text-6xl lg:text-7xl xl:text-[4.4rem]"
           >
             <span className="block text-[0.8em] leading-[1.15] font-light">{heroContent.title}</span>{' '}
-            <em className="block">{heroContent.titleEmphasis}</em>
+            <span className="block">{heroContent.titleEmphasis}</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed font-light text-charcoal sm:text-xl">{heroContent.description}</p>
           <div className="mt-9 flex flex-wrap gap-3">

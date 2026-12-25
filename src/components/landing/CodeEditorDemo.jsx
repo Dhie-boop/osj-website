@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { GitBranch, Play } from 'lucide-react'
+import { GitBranch, Maximize2, Minus, Play, X } from 'lucide-react'
 import { workspace } from '../../content/landing'
 import { runCommand } from '../../lib/terminal'
 import CodeView from './workspace/CodeView'
@@ -8,6 +8,13 @@ import TerminalDemo from './workspace/TerminalDemo'
 
 const LANGUAGE_LABELS = { python: 'Python', javascript: 'JavaScript', markdown: 'Markdown', plaintext: 'Plain text' }
 const PROMPT = `${workspace.repository} $`
+
+/** Decorative macOS-style window controls: close, minimise and maximise. */
+const WINDOW_CONTROLS = [
+  { name: 'close', Icon: X, colour: 'bg-[#ff5f57]' },
+  { name: 'minimise', Icon: Minus, colour: 'bg-[#febc2e]' },
+  { name: 'maximise', Icon: Maximize2, colour: 'bg-[#28c840]' },
+]
 
 const INITIAL_HISTORY = [
   {
@@ -50,15 +57,17 @@ export default function CodeEditorDemo() {
     >
       {/* Window bar */}
       <div className="flex items-center gap-3 border-b border-white/10 bg-charcoal-800 px-4 py-2.5">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-grey-500/60" />
-          <span className="size-2.5 rounded-full bg-grey-500/40" />
-          <span className="size-2.5 rounded-full bg-grey-500/25" />
+        <div className="flex shrink-0 gap-2" aria-hidden="true">
+          {WINDOW_CONTROLS.map(({ name, Icon, colour }) => (
+            <span key={name} className={`flex size-3.5 items-center justify-center rounded-full text-black/60 ${colour}`}>
+              <Icon size={9} strokeWidth={3} />
+            </span>
+          ))}
         </div>
         <p className="min-w-0 flex-1 truncate text-center font-mono text-xs text-grey-500">
           {workspace.repository} / {activeFile.path}
         </p>
-        <span className="w-10" aria-hidden="true" />
+        <span className="w-14 shrink-0" aria-hidden="true" />
       </div>
 
       <FileTabs files={workspace.files} activePath={activePath} onSelect={setActivePath} />

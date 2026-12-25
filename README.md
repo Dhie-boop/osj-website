@@ -13,7 +13,7 @@
 [![Zulip chat](https://img.shields.io/badge/Zulip-join_the_chat-1f2e4a?logo=zulip&logoColor=white)](https://YOUR-ORGANISATION.zulipchat.com)
 -->
 
-[![GitHub stars](https://img.shields.io/github/stars/Dhie-boop/osj-website?style=flat&logo=github&label=Stars&color=1f2e4a)](https://github.com/Dhie-boop/osj-website/stargazers) [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-1f2e4a)](LICENSE) [![Pull requests welcome](https://img.shields.io/badge/Pull_requests-welcome-1f2e4a)](CONTRIBUTING.md)
+[![Star this repository on GitHub](https://img.shields.io/github/stars/Dhie-boop/osj-website?style=flat&logo=github&label=Star%20this%20repo&color=1f2e4a)](https://github.com/login?return_to=%2FDhie-boop%2Fosj-website) [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-1f2e4a)](LICENSE) [![Pull requests welcome](https://img.shields.io/badge/Pull_requests-welcome-1f2e4a)](CONTRIBUTING.md)
 
 **Build Together. Contribute Globally.**
 
@@ -22,8 +22,6 @@ The website of Open Source Juba, a proposed community initiative that helps deve
 [Quick start](#quick-start) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 </div>
-
-## About
 
 This repository holds the public website of Open Source Juba. It introduces the community and its proposed programmes, and teaches the open-source workflow through interactive demonstrations.
 

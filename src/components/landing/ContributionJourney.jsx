@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Check, CircleDot, GitBranch, GitPullRequest, MessagesSquare } from 'lucide-react'
 import { contributionStages } from '../../content/landing'
 import { cx } from '../../lib/format'
 import Button from '../common/Button'
@@ -12,6 +13,13 @@ const STAGE_DEMOS = {
   change: ChangeDemo,
   'pull-request': PullRequestDemo,
   collaborate: CollaborateDemo,
+}
+
+const STAGE_ICONS = {
+  find: CircleDot,
+  change: GitBranch,
+  'pull-request': GitPullRequest,
+  collaborate: MessagesSquare,
 }
 
 /**
@@ -55,16 +63,17 @@ export default function ContributionJourney() {
         />
       </Reveal>
 
-      <div className="mt-12">
+      <div className="mt-12 rounded-[var(--radius-card)] border border-grey bg-offwhite">
         <div
           role="tablist"
           aria-label="Contribution stages"
           aria-orientation="horizontal"
-          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+          className="grid grid-cols-[1fr_1fr_1fr_auto] border-b border-grey px-5 py-5 sm:grid-cols-4 sm:px-8 sm:py-7"
         >
           {contributionStages.map((item, index) => {
             const selected = index === activeIndex
             const complete = index < activeIndex
+            const Icon = complete ? Check : STAGE_ICONS[item.id]
             return (
               <button
                 key={item.id}
@@ -79,23 +88,45 @@ export default function ContributionJourney() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(index)}
                 onKeyDown={onTabKeyDown}
-                className={cx(
-                  'relative overflow-hidden rounded-xl border px-4 pt-3 pb-4 text-left transition-colors duration-200',
-                  selected ? 'border-navy bg-navy text-offwhite' : 'border-grey bg-offwhite text-navy hover:border-navy-300',
-                )}
+                className="group relative flex flex-col items-start justify-start rounded-lg text-left"
               >
-                <span className={cx('block text-xs font-semibold', selected ? 'text-navy-300 dark:text-navy-100' : 'text-muted')}>
-                  Stage {index + 1}
-                  {complete && <span> · done</span>}
-                </span>
-                <span className="mt-1 block font-semibold">{item.label}</span>
+                {index < lastIndex && (
+                  <span aria-hidden="true" className="absolute top-[1.3125rem] right-3 left-14 h-0.5 overflow-hidden rounded-full bg-grey">
+                    <span
+                      className={cx(
+                        'block h-full origin-left bg-navy transition-transform duration-500 motion-reduce:transition-none',
+                        complete ? 'scale-x-100' : 'scale-x-0',
+                      )}
+                    />
+                  </span>
+                )}
                 <span
                   aria-hidden="true"
                   className={cx(
-                    'absolute inset-x-0 bottom-0 h-1 transition-colors',
-                    selected ? 'bg-navy-300' : complete ? 'bg-navy' : 'bg-transparent',
+                    'flex size-11 items-center justify-center rounded-full border transition-colors duration-300',
+                    selected || complete
+                      ? 'border-navy bg-navy text-offwhite dark:text-white'
+                      : 'border-grey bg-white text-muted group-hover:border-navy-300 group-hover:text-navy',
+                    selected && 'ring-4 ring-navy-300/30',
                   )}
-                />
+                >
+                  <Icon size={19} strokeWidth={complete ? 2.5 : 2} />
+                </span>
+                {/* On phones only the icons show: the panel below names the stage. */}
+                <span className="max-sm:sr-only sm:mt-4 sm:block sm:pr-4">
+                  <span className="block text-xs text-muted">
+                    Stage {index + 1}
+                    {complete && <span className="sr-only">, completed</span>}
+                  </span>
+                  <span
+                    className={cx(
+                      'mt-1 block leading-snug transition-colors',
+                      selected ? 'font-bold text-navy' : 'text-muted group-hover:text-navy',
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                </span>
               </button>
             )
           })}
@@ -106,7 +137,7 @@ export default function ContributionJourney() {
           role="tabpanel"
           aria-labelledby={`journey-tab-${stage.id}`}
           tabIndex={0}
-          className="mt-6 grid gap-8 rounded-[var(--radius-card)] border border-grey bg-offwhite p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12"
+          className="grid gap-8 rounded-b-[var(--radius-card)] p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12"
         >
           <div className="flex flex-col">
             <p className="text-xs font-semibold text-muted">
