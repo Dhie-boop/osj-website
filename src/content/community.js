@@ -2,8 +2,6 @@ export const communityContent = {
   hero: {
     eyebrow: 'Community',
     title: 'Learn, Connect and Contribute Together',
-    description:
-      'Open Source Juba is for anyone who wants to learn, build and contribute to open-source software, from people writing their first line of code to experienced engineers.',
   },
   audiences: [
     { name: 'Beginner developers', text: 'Learn the fundamentals with support and patience.' },
@@ -11,6 +9,7 @@ export const communityContent = {
     { name: 'University students', text: 'Gain practical experience beyond the classroom.' },
     { name: 'Designers', text: 'Bring usability and accessibility to open projects.' },
     { name: 'Technical writers', text: 'Make projects understandable and welcoming.' },
+    { name: 'Testers', text: 'Find issues early, write test cases and improve software quality.' },
     { name: 'Open-source contributors', text: 'Share your experience of global projects.' },
     { name: 'Technology enthusiasts', text: 'Explore, ask questions and grow with us.' },
   ],
@@ -22,19 +21,6 @@ export const communityContent = {
     { name: 'Technical discussions', text: 'Conversations on tools, practices and emerging technologies.', format: 'Online & in person' },
     { name: 'Innovation challenges', text: 'Time-boxed challenges that turn ideas into working prototypes.', format: 'Team-based' },
   ],
-  firstContribution: {
-    title: 'First Contribution South Sudan',
-    description:
-      'A proposed beginner journey that takes you from no experience with open source to your first merged pull request, one practical step at a time.',
-    steps: [
-      { title: 'Learn Git and GitHub', text: 'Understand repositories, commits, branches and how GitHub supports collaboration.', example: 'git init · git add · git commit' },
-      { title: 'Understand open-source licences', text: 'Learn what licences such as MIT, Apache-2.0 and GPL allow, and why they matter.', example: 'LICENSE' },
-      { title: 'Find beginner-friendly issues', text: 'Search for labels like "good first issue" and choose a task that fits your skills.', example: 'is:issue is:open label:"good first issue"' },
-      { title: 'Make a contribution', text: 'Fork the project, create a branch, make a focused change and run the tests.', example: 'git switch -c fix-typo' },
-      { title: 'Submit a pull request', text: 'Push your branch and describe your change clearly in a pull request.', example: 'git push origin fix-typo' },
-      { title: 'Collaborate with maintainers', text: 'Respond to feedback, improve your work and learn from the review.', example: 'Review requested → Approved → Merged' },
-    ],
-  },
   /**
    * Established community channels only. Add an entry once a channel exists:
    * { name: 'GitHub', description: 'Projects and discussions', href: 'https://…' }

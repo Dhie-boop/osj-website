@@ -13,7 +13,7 @@ export default function FocusAreasSection() {
             tone="dark"
             eyebrow="Local problems, global collaboration"
             title="Building Technology That Matters"
-            description="Open source lets local developers solve local problems and share the results with the world. These are areas we hope the community will explore."
+            description="Open source lets local developers solve local problems and share the results with the world."
           />
           <p className="mt-8 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-4 text-sm leading-relaxed text-grey">
             <span className="font-semibold text-offwhite">Please note:</span> these are areas of interest, not completed or
@@ -29,8 +29,7 @@ export default function FocusAreasSection() {
                 index === focusAreas.length - 1 ? 'sm:col-span-2' : ''
               }`}
             >
-              <p className="text-xs text-grey-500">Area of interest</p>
-              <h3 className="mt-2 text-lg font-semibold text-offwhite">{area.name}</h3>
+              <h3 className="text-lg font-semibold text-offwhite">{area.name}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-grey">{area.prompt}</p>
             </li>
           ))}

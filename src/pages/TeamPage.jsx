@@ -23,7 +23,7 @@ export default function TeamPage() {
 
       <Section id="leadership" labelledBy="leadership-title" tone="white">
         <Reveal>
-          <SectionHeading id="leadership-title" eyebrow="Leadership" title="Leadership team" />
+          <SectionHeading id="leadership-title" title="Leadership team" />
         </Reveal>
         <div className="mt-12">
           {teamMembers.length > 0 ? (

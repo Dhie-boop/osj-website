@@ -58,7 +58,7 @@ export default function BlogPage({ articles = publishedArticles }) {
             <EmptyState
               label="No articles yet"
               title="The first articles are being written"
-              description="Tutorials, community updates and stories from the open-source community will be published here. Interested in writing for the blog? Technical writers are welcome in the community."
+              description="Interested in writing for the blog? Technical writers are welcome in the community."
             >
               <Button to="/community#join" size="sm" variant="secondary">
                 Join as a contributor

@@ -73,7 +73,7 @@ describe('contribution journey', () => {
 
     await user.click(screen.getByRole('tab', { name: /Collaborate and learn/ }))
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Merged fix-installation-link into main')
-    expect(screen.getByRole('link', { name: /Start the full journey/ })).toHaveAttribute('href', '/community#first-contribution')
+    expect(screen.getByRole('link', { name: 'Join the Community' })).toHaveAttribute('href', '/community#join')
   })
 
   it('supports arrow, Home and End keys between tabs', async () => {

@@ -2,8 +2,6 @@ export const aboutContent = {
   hero: {
     eyebrow: 'About Open Source Juba',
     title: 'Building a Stronger Open-Source Community in South Sudan',
-    description:
-      'Open Source Juba is a proposed community initiative that brings together developers, students and young innovators to learn, build and contribute to open-source software.',
   },
   story: {
     intro:

@@ -5,7 +5,6 @@ import Section from '../components/common/Section'
 import SectionHeading from '../components/common/SectionHeading'
 import CommunityActivityCard from '../components/community/CommunityActivityCard'
 import CommunityChannels from '../components/community/CommunityChannels'
-import FirstContributionSection from '../components/community/FirstContributionSection'
 import MembershipForm from '../components/community/MembershipForm'
 import { communityContent } from '../content/community'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -16,9 +15,9 @@ export default function CommunityPage() {
 
   return (
     <>
-      <PageHero eyebrow={hero.eyebrow} title={hero.title} description={hero.description}>
-        <Button to="#join">Register your interest</Button>
-        <Button to="#first-contribution" variant="secondary">
+      <PageHero eyebrow={hero.eyebrow} title={hero.title}>
+        <Button to="#join">Join the Community</Button>
+        <Button to="/#first-contribution" variant="secondary">
           First contribution journey
         </Button>
       </PageHero>
@@ -62,7 +61,6 @@ export default function CommunityPage() {
         </ul>
       </Section>
 
-      <FirstContributionSection />
       <CommunityChannels />
 
       <Section id="join" labelledBy="join-title">

@@ -19,7 +19,7 @@
   /*
    * Sansation ships in three weights, each with an italic:
    *   300 lead paragraphs (italic: quotes)
-   *   400 body text and navigation (italic: tagline)
+   *   400 body text and navigation
    *   700 headings, buttons and labels (italic: hero emphasis)
    * font-medium resolves to 400; font-semibold and font-extrabold to 700.
    * The monospace stack is only for code, commands and terminal output.

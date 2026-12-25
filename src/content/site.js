@@ -8,7 +8,7 @@
 export const site = {
   name: 'Open Source Juba',
   shortName: 'OSJ',
-  tagline: 'Build Together. Contribute Globally.',
+  tagline: 'Building Together. Contributing Globally.',
   status: 'proposed', // 'proposed' | 'established'
 
   /** Official contact email, e.g. 'hello@example.org'. Not yet established. */
