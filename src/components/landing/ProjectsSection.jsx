@@ -42,7 +42,6 @@ export default function ProjectsSection({ items = projects }) {
       <Reveal>
         <SectionHeading
           id="projects-title"
-          eyebrow="Projects"
           title="Community projects"
           description="Open-source projects built and maintained by Open Source Juba contributors."
         />
@@ -58,7 +57,7 @@ export default function ProjectsSection({ items = projects }) {
           </ul>
         ) : (
           <EmptyState
-            label="No projects yet"
+            label="Open to ideas"
             title="The first community projects have not started yet"
             description="Projects will be listed here, with their repositories and status, once they are created. If you have an idea for a project that could help communities in South Sudan, we would like to hear it."
           >

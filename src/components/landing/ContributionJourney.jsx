@@ -15,7 +15,7 @@ const STAGE_DEMOS = {
 }
 
 /**
- * Interactive First Contribution South Sudan journey. It follows the WAI-ARIA
+ * Interactive first contribution journey. It follows the WAI-ARIA
  * tabs pattern: arrow keys, Home and End move between stages.
  */
 export default function ContributionJourney() {
@@ -50,7 +50,6 @@ export default function ContributionJourney() {
       <Reveal>
         <SectionHeading
           id="journey-title"
-          eyebrow="First Contribution South Sudan"
           title="Your First Open Source Contribution Starts Here"
           description="Step through the journey of a first contribution. Each stage shows what you will see and do on a typical open-source project."
         />
@@ -137,8 +136,8 @@ export default function ContributionJourney() {
                   Next stage →
                 </Button>
               ) : (
-                <Button size="sm" to="/community#first-contribution">
-                  Start the full journey →
+                <Button size="sm" to="/community#join">
+                  Join the Community
                 </Button>
               )}
             </div>

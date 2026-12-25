@@ -15,7 +15,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow={hero.eyebrow} title={hero.title} description={hero.description}>
+      <PageHero eyebrow={hero.eyebrow} title={hero.title}>
         <Button to="/community#join">Join the Community</Button>
         <Button to="#programmes" variant="secondary">
           View programmes

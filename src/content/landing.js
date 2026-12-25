@@ -122,15 +122,7 @@ Common choices include MIT, Apache-2.0 and GPL-3.0.`,
   ],
 }
 
-export const communityWorkflow = [
-  { step: 'Find an issue', command: 'label: good first issue' },
-  { step: 'Fork a repository', command: 'gh repo fork' },
-  { step: 'Make changes', command: 'git commit -m "Fix typo"' },
-  { step: 'Submit a pull request', command: 'gh pr create' },
-  { step: 'Collaborate globally', command: 'review → merge' },
-]
-
-/** Stages of the interactive First Contribution South Sudan journey. */
+/** Stages of the interactive first contribution journey. */
 export const contributionStages = [
   {
     id: 'find',
@@ -199,15 +191,4 @@ export const focusAreas = [
   { name: 'Transportation and logistics', prompt: 'Mapping, routing and coordination tools for moving people and goods.' },
   { name: 'Environment', prompt: 'Data and monitoring tools for climate, water and natural resources.' },
   { name: 'Civic technology', prompt: 'Open tools that improve access to public information and services.' },
-]
-
-export const participationRoles = [
-  { role: 'Developers', contribution: 'Write code, fix bugs and build features across open-source projects.' },
-  { role: 'University students', contribution: 'Turn classroom knowledge into real-world experience and a public portfolio.' },
-  { role: 'Designers', contribution: 'Shape usable, accessible interfaces and clear visual communication.' },
-  { role: 'Technical writers', contribution: 'Explain complex ideas clearly through guides, tutorials and articles.' },
-  { role: 'Testers', contribution: 'Find issues early, write test cases and improve software quality.' },
-  { role: 'Documentation contributors', contribution: 'Improve READMEs, translate content and help newcomers get started.' },
-  { role: 'Project maintainers', contribution: 'Guide projects, review contributions and mentor new contributors.' },
-  { role: 'Technology enthusiasts', contribution: 'Join discussions, share ideas and help grow the community.' },
 ]

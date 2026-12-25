@@ -44,9 +44,7 @@ export default function EventsSection({ items = events }) {
       <Reveal>
         <SectionHeading
           id="events-title"
-          eyebrow="Events"
-          title="Workshops, meetups and community activities"
-          description="Hands-on workshops, developer meetups and community gatherings will be announced here."
+          title="Upcoming events"
         />
       </Reveal>
       <div className="mt-12">
@@ -60,12 +58,12 @@ export default function EventsSection({ items = events }) {
           </ul>
         ) : (
           <EmptyState
-            label="No upcoming events"
+            label="Dates to be confirmed"
             title="No events have been scheduled yet"
-            description="Confirmed dates, venues and registration details will be published here. Register your interest to be part of the first activities."
+            description="Confirmed dates, venues and registration details will be published here. Join to be part of the first activities."
           >
             <Button to="/community#join" size="sm" variant="secondary">
-              Register your interest
+              Join the Community
             </Button>
           </EmptyState>
         )}

@@ -34,14 +34,7 @@ export default function PublicFooter() {
     <footer className="bg-footer px-3 pt-10 pb-3 sm:px-5 sm:pt-14 lg:px-[3.5vw] lg:pt-20">
       <div className="mx-auto max-w-[1500px]">
         <div className="relative overflow-hidden rounded-t-[2rem] bg-offwhite px-6 pt-10 sm:rounded-t-[2.75rem] sm:px-10 sm:pt-12 lg:px-[8vw] lg:pt-14">
-          <div className="relative z-10 grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.72fr_1fr_1.1fr] lg:gap-10">
-            <div className="max-w-sm">
-              <p className="text-xl font-semibold leading-snug tracking-tight text-charcoal sm:text-[1.35rem]">
-                Open Source Juba is a community-driven initiative empowering South Sudanese developers to learn, build
-                and contribute globally.
-              </p>
-            </div>
-
+          <div className="relative z-10 grid gap-9 sm:grid-cols-2 lg:grid-cols-[0.72fr_1fr_1.1fr] lg:gap-10">
             <nav aria-label="Explore" className="flex flex-col items-start gap-3">
               <h2 className="mb-1 text-sm font-semibold text-charcoal">Explore</h2>
               {primaryNavigation.map((item) => (
@@ -93,7 +86,6 @@ export default function PublicFooter() {
 
         <div className="flex flex-col gap-3 px-2 py-5 text-xs text-charcoal/60 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p>© {year} {site.name}. All rights reserved.</p>
-          <p className="italic">{site.tagline}</p>
         </div>
       </div>
     </footer>
