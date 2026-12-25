@@ -1,9 +1,7 @@
 @import '@fontsource/sansation/300.css';
 @import '@fontsource/sansation/300-italic.css';
 @import '@fontsource/sansation/400.css';
-@import '@fontsource/sansation/400-italic.css';
 @import '@fontsource/sansation/700.css';
-@import '@fontsource/sansation/700-italic.css';
 @import 'tailwindcss';
 
 /* `dark:` utilities follow the data-theme attribute set by src/lib/theme.js. */
@@ -17,10 +15,10 @@
  */
 @theme {
   /*
-   * Sansation ships in three weights, each with an italic:
+   * Sansation is used in three weights:
    *   300 lead paragraphs (italic: quotes)
    *   400 body text and navigation
-   *   700 headings, buttons and labels (italic: hero emphasis)
+   *   700 headings, buttons and labels
    * font-medium resolves to 400; font-semibold and font-extrabold to 700.
    * The monospace stack is only for code, commands and terminal output.
    */
